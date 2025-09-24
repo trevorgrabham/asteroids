@@ -31,8 +31,13 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
-        # update player position
+        # updates
         updatable.update(dt)
+        for shot in shots:
+            for asteroid in asteroids:
+                if shot.collided(asteroid):
+                    asteroid.kill()
+                    shot.kill()
         for asteroid in asteroids:
             if player.collided(asteroid):
                 print("Game over!")
