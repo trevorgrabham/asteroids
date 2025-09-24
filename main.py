@@ -36,7 +36,7 @@ def main():
         for asteroid in asteroids:
             for shot in shots:
                 if shot.collided(asteroid):
-                    asteroid.kill()
+                    asteroid.split()
                     shot.kill()
                     continue
             if player.collided(asteroid):
