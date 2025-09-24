@@ -14,10 +14,17 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+
+        # update player position
+        player.update(dt)
+
+        # draw to screen
         screen.fill((0, 0, 0))
         player.draw(screen)
-        dt = 1000 * py_clock.tick(60)
         pygame.display.flip()
+
+        # throttle framerate
+        dt = py_clock.tick(60) / 1000
 
 
 if __name__ == "__main__":
