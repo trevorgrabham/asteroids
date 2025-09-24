@@ -1,9 +1,9 @@
 import pygame
 
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from player import Player
 
 
 def main():
@@ -18,7 +18,7 @@ def main():
     asteroids = pygame.sprite.Group()
 
     Asteroid.containers = (updatable, drawable, asteroids)
-    AsteroidField.containers = (updatable)
+    AsteroidField.containers = updatable
     Player.containers = (updatable, drawable)
 
     asteroidfield = AsteroidField()
@@ -30,6 +30,10 @@ def main():
 
         # update player position
         updatable.update(dt)
+        for asteroid in asteroids:
+            if player.collided(asteroid):
+                print("Game over!")
+                return
 
         # draw to screen
         screen.fill((0, 0, 0))
